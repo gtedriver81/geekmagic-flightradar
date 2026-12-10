@@ -6,7 +6,13 @@ Eine [AppDaemon](https://appdaemon.readthedocs.io)-App, die ein kleines **GeekMa
 (SmallTV Ultra und ähnliche Modelle mit 240×240 Pixeln) in ein Live-Flugradar verwandelt.
 Sie zeigt die Flugzeuge rund um dein Zuhause, darunter den Regenradar, und für die nächsten Flugzeuge je eine Detailansicht.
 
-![Animiertes Display](docs/planes.gif) ![Radaransicht](docs/radar.png) ![Detailansicht](docs/detail.png)
+![Animiertes Display](docs/planes.gif)
+
+| Regenradar | Mit Airline-Logos | Detailansicht mit Logo | Ohne Logos |
+|---|---|---|---|
+| ![Radar mit Regen](docs/rain.png) | ![Radar mit Airline-Logos](docs/logos_radar.png) | ![Detailansicht mit Airline-Logo](docs/logos_detail.png) | ![Radar mit Fahrzeugsymbolen](docs/radar.png) |
+
+Die Screenshots sind mit `tools/preview.py` und Beispielflügen entstanden. Der Regen sind echte Daten von RainViewer.
 
 **Funktionen**
 
@@ -62,10 +68,23 @@ Kopier die Dateien in diese Ordner, z. B. mit der App *Samba share* oder *Studio
 | `apps/geekmagic_planes.yaml` | derselbe Ordner; die IP des Displays als `geekmagic_ip` eintragen |
 | `icons/plane.png`, `heli.png`, `glider.png` | `config/vehicle_icons/` |
 | optional: eine TrueType-Schrift, z. B. `DejaVuSansMono.ttf` | `config/fonts/` |
-| optional: Airline-Logos | `config/airline_logos/`, benannt nach ICAO- oder IATA-Code: `DLH.png`, `BAW.png`, … |
+| optional: Airline-Logos | `config/airline_logos/`, benannt nach ICAO- oder IATA-Code: `DLH.png`, `BAW.png`, … (siehe unten) |
 
-Airline-Logos sind nicht dabei, weil sie Marken der Airlines sind.
-Ohne Logo zeigt die App das Fahrzeugsymbol.
+### Airline-Logos (optional)
+
+Die Logos in den Screenshots stammen aus **[Jxck-S/airline-logos](https://github.com/Jxck-S/airline-logos)**,
+Ordner `flightaware_logos` (rund 1.600 PNGs, 90×90, benannt nach ICAO-Code).
+Sie sind nicht in diesem Repository enthalten, weil sie Marken der Airlines sind (siehe den Fair-Use-Hinweis dort).
+Zum Installieren in der App *Terminal & SSH* ausführen:
+
+```sh
+git clone --depth 1 https://github.com/Jxck-S/airline-logos /tmp/airline-logos
+mkdir -p /config/airline_logos
+cp /tmp/airline-logos/flightaware_logos/*.png /config/airline_logos/
+rm -rf /tmp/airline-logos
+```
+
+Ohne Logo zeigt die App das Fahrzeugsymbol (Flugzeug, Hubschrauber oder Segelflieger).
 
 AppDaemon lädt die App automatisch. Im AppDaemon-Protokoll sollte jede Minute diese Zeile erscheinen:
 `OK: 33 frames (radar anim 10), rain=yes, uploaded to 192.168.1.50`.
@@ -115,8 +134,10 @@ Die Optionen stehen in `geekmagic_planes.yaml`. Pflicht ist nur `geekmagic_ip`.
 pip install Pillow requests
 python3 tools/preview.py                     # -> preview/planes.gif, radar.png, detail.png
 python3 tools/preview.py --rain title="MEIN RADAR" radius_km=50
+python3 tools/preview.py --rain home=50.90,4.48   # Zuhause + Beispielflüge verschieben, z. B. dorthin, wo es regnet
 ```
 
+Für Logos in der Vorschau ein paar PNGs (z. B. `DLH.png`, `EZY.png`, `AFR.png`) nach `logos/` kopieren.
 `tools/make_icons.py` zeichnet die Fahrzeugsymbole in `icons/`.
 
 ## Fehlersuche
@@ -132,5 +153,6 @@ python3 tools/preview.py --rain title="MEIN RADAR" radius_km=50
 ## Lizenz
 
 [MIT](LICENSE). Kein offizielles Projekt von GeekMagic, Flightradar24 oder RainViewer.
-Die Flugdaten kommen über die Home-Assistant-Integration von Flightradar24, die Regendaten von RainViewer.
+Die Flugdaten kommen über die Home-Assistant-Integration von Flightradar24, die Regendaten von RainViewer,
+die Airline-Logos (optional, nicht enthalten) von [Jxck-S/airline-logos](https://github.com/Jxck-S/airline-logos).
 Es gelten deren Nutzungsbedingungen.

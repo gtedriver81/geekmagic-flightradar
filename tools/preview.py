@@ -4,6 +4,9 @@
     pip install Pillow requests
     python3 tools/preview.py            # -> preview/planes.gif, preview/radar.png, preview/detail.png
     python3 tools/preview.py --rain     # with RainViewer rain radar (needs internet)
+    python3 tools/preview.py --rain home=53.55,9.99   # somewhere else (where it rains right now)
+
+Airline logos are taken from logos/ (e.g. DLH.png), see README.
 
 Handy to try out options before changing apps.yaml: pass them as key=value, e.g.
     python3 tools/preview.py title="MY RADAR" radius_km=50
@@ -83,6 +86,15 @@ for a in sys.argv[1:]:
     if "=" in a:
         k, v = a.split("=", 1)
         args[k] = int(v) if v.isdigit() else v
+
+# home=LAT,LON moves the home zone and the sample flights to another place (e.g. where it rains)
+if "home" in args:
+    lat, lon = (float(x) for x in str(args.pop("home")).split(","))
+    dlat, dlon = lat - HOME["latitude"], lon - HOME["longitude"]
+    HOME.update(latitude=lat, longitude=lon)
+    for f in FLIGHTS:
+        f["latitude"] += dlat
+        f["longitude"] += dlon
 
 os.makedirs(OUT, exist_ok=True)
 p = app.GeekmagicPlanes(args)
