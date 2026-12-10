@@ -1,0 +1,38 @@
+# GeekMagic flight radar - put this file next to geekmagic_planes_app.py in the AppDaemon
+# apps folder (AppDaemon reads every *.yaml there), or paste it into your apps.yaml.
+# Only geekmagic_ip is required. All other values below are the defaults.
+
+geekmagic_planes:
+  module: geekmagic_planes_app
+  class: GeekmagicPlanes
+
+  geekmagic_ip: 192.168.1.50          # IP of the display, or a list: [192.168.1.50, 192.168.1.51]
+
+  # --- data ---
+  # fr24_entity: sensor.flightradar24_current_in_area
+  # home_zone: zone.home              # center of the radar
+  # radius_km: 30                     # radar radius
+  # detail_count: 5                   # detail views for the nearest N aircraft (max. 5)
+  # update_interval_seconds: 60
+
+  # --- look ---
+  # title: FLIGHT RADAR               # top line of the radar view
+  # radar_ms: 6000                    # how long the radar is shown before each detail view
+  # detail_ms: 9000                   # how long each detail view is shown
+  # radar_anim_frames: 10             # animation frames of the radar
+  # rotate_icons: true                # turn vehicle icons to the heading
+  # vs_climb_fpm: 200                 # from this climb rate: green
+  # vs_desc_fpm: -200                 # from this descent rate: red
+
+  # --- files (/homeassistant = your HA config folder) ---
+  # vehicle_icon_dir: /homeassistant/vehicle_icons    # plane.png, heli.png, glider.png
+  # local_logo_dir: /homeassistant/airline_logos      # optional: DLH.png, BAW.png, ... (ICAO or IATA code)
+  # font_file: /homeassistant/fonts/DejaVuSansMono.ttf
+  # gif_file: /homeassistant/tmp/planes.gif
+  # still_file: /homeassistant/www/geekmagic/planes_radar.png   # "" = off
+  # www_gif_file: /homeassistant/www/geekmagic/planes.gif       # "" = off
+
+  # --- rain radar (RainViewer) ---
+  # rain_enabled: true
+  # rain_opacity: 0.7
+  # rain_brightness: 0.55
